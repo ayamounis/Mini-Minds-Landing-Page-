@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINI MINDS – Nursery &amp; Learning</title>
+  <meta name="description" content="MINI MINDS – Nursery & Learning: a warm, imaginative early learning center where curiosity grows, creativity shines, and every child discovers their potential.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Fredoka:wght@400;500;600;700&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-pastel-pink selection:text-on-pastel-pink">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b-2 border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#hero" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink rounded-full pr-gutter-sm">
+          <img src="./assets/images/logo.png" alt="MINI MINDS Nursery &amp; Learning Logo" class="h-12 w-auto rounded-sm object-contain">
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#about" class="font-label text-label-lg text-ink-dark hover:text-light-primary transition-colors duration-state-change">
+            <span>About</span>
+          </a>
+          <a href="#programs" class="font-label text-label-lg text-ink-dark hover:text-light-primary transition-colors duration-state-change">
+            <span>Programs</span>
+          </a>
+          <a href="#why-us" class="font-label text-label-lg text-ink-dark hover:text-light-primary transition-colors duration-state-change">
+            <span>Why Us</span>
+          </a>
+          <a href="#day" class="font-label text-label-lg text-ink-dark hover:text-light-primary transition-colors duration-state-change">
+            <span>A Day Here</span>
+          </a>
+          <a href="#gallery" class="font-label text-label-lg text-ink-dark hover:text-light-primary transition-colors duration-state-change">
+            <span>Gallery</span>
+          </a>
+          <a href="#testimonials" class="font-label text-label-lg text-ink-dark hover:text-light-primary transition-colors duration-state-change">
+            <span>Families</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openVisitModal()" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label border-2 border-light-primary shadow-md transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:shadow-lg active:translate-y-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink">
+            <span class="text-label-lg">Book a Visit</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest text-ink-dark border-2 border-outline-warm shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-pastel-yellow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pastel-yellow">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden bg-light-surface-container-low border-t-2 border-light-outline-variant px-gutter-lg py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+          <a href="#about" onclick="toggleMobileMenu()" class="font-label text-label-lg text-ink-dark py-gutter-xs">About</a>
+          <a href="#programs" onclick="toggleMobileMenu()" class="font-label text-label-lg text-ink-dark py-gutter-xs">Programs</a>
+          <a href="#why-us" onclick="toggleMobileMenu()" class="font-label text-label-lg text-ink-dark py-gutter-xs">Why Us</a>
+          <a href="#day" onclick="toggleMobileMenu()" class="font-label text-label-lg text-ink-dark py-gutter-xs">A Day Here</a>
+          <a href="#gallery" onclick="toggleMobileMenu()" class="font-label text-label-lg text-ink-dark py-gutter-xs">Gallery</a>
+          <a href="#testimonials" onclick="toggleMobileMenu()" class="font-label text-label-lg text-ink-dark py-gutter-xs">Families</a>
+          <button type="button" onclick="toggleMobileMenu(); openVisitModal();" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label border-2 border-light-primary shadow-md">
+            <span class="text-label-lg">Book a Visit</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 1 – HERO SECTION -->
+      <section id="hero" class="relative overflow-hidden bg-light-surface py-gutter-2xl lg:py-section">
+        <!-- Soft Organic Pastel Blobs -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-pastel-pink opacity-50"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute top-12 right-0 w-80 h-80 rounded-full bg-pastel-blue opacity-50"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-20 left-1/3 w-72 h-72 rounded-full bg-pastel-yellow opacity-60"></div>
+
+        <div class="relative max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-2xl">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <span role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-pastel-yellow text-on-pastel-yellow border-2 border-outline-warm">
+              <span class="material-symbols-outlined material-filled" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md">Welcome to MINI MINDS</span>
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-ink-dark text-balance">
+              <span class="text-light-primary">Little</span>
+              <span class="text-light-secondary">Minds,</span>
+              <br class="hidden sm:inline">
+              <span class="text-light-tertiary">Big</span>
+              <span class="text-ink-dark">Dreams!</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-ink-muted max-w-prose text-pretty">
+              A little place where curiosity grows, creativity shines, and every child discovers their potential.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <button type="button" onclick="openVisitModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label border-2 border-light-primary shadow-md transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:shadow-lg active:translate-y-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+                <span class="text-label-lg">Book a Visit</span>
+              </button>
+
+              <a href="#programs" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-pastel-blue text-on-pastel-blue font-label border-2 border-light-secondary shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:shadow-md active:translate-y-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pastel-blue">
+                <span class="text-label-lg">Explore Our World</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Mascot Showcase -->
+          <div class="lg:col-span-6 relative flex items-center justify-center">
+            <!-- Floating Decorative Star (Top Left) -->
+            <svg aria-hidden="true" class="animate-float-gentle absolute -top-4 left-4 sm:left-10 w-12 h-12 z-20" viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L29.5 16.5L43 18L33 27.5L35.5 41L24 34.5L12.5 41L15 27.5L5 18L18.5 16.5L24 4Z" fill="#FCE189" stroke="#7D4E57" stroke-width="2.5" stroke-linejoin="round"></path>
+            </svg>
+
+            <!-- Floating Cloud (Bottom Left) -->
+            <svg aria-hidden="true" class="animate-float-reverse absolute bottom-4 left-0 sm:left-4 w-20 h-14 z-20" viewBox="0 0 80 54" fill="none">
+              <path d="M22 44H60C67.732 44 74 37.732 74 30C74 22.8 68.5 16.9 61.5 16.1C59.2 8.5 52.2 3 44 3C34.1 3 26 11.1 26 21C26 21.4 26 21.8 26.1 22.2C24.8 21.7 23.4 21.5 22 21.5C14.8 21.5 9 27.3 9 34.5C9 40.3 14.8 44 22 44Z" fill="#C5E8FB" stroke="#426373" stroke-width="2.5" stroke-linejoin="round"></path>
+            </svg>
+
+            <!-- Floating Pastel Book Icon (Bottom Right) -->
+            <svg aria-hidden="true" class="animate-float-gentle absolute bottom-6 right-2 sm:right-8 w-14 h-14 z-20" viewBox="0 0 56 56" fill="none">
+              <rect x="10" y="12" width="36" height="32" rx="8" fill="#FFDAD9" stroke="#7D4E57" stroke-width="2.5"></rect>
+              <path d="M28 12V44" stroke="#7D4E57" stroke-width="2.5"></path>
+              <path d="M16 20H23M16 26H23" stroke="#7D4E57" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M33 20H40M33 26H40" stroke="#7D4E57" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+
+            <div class="relative w-full max-w-md rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-md storybook-shadow">
+              <img src="./assets/images/mascot-hero.jpg" alt="MINI MINDS cute pink brain mascot with round blue glasses holding a book and pointing to a glowing lightbulb" class="w-full aspect-square object-cover rounded-lg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 – ABOUT MINI MINDS -->
+      <section id="about" class="bg-light-surface-container-low py-gutter-2xl lg:py-section border-y-2 border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-2xl">
+          <!-- Classroom Scene Illustration -->
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-md storybook-shadow">
+              <img src="./assets/images/about-classroom.jpg" alt="Sunny MINI MINDS nursery classroom with children reading, building blocks, and painting alongside the mascot" class="w-full aspect-[4/3] object-cover rounded-lg">
+            </div>
+          </div>
+
+          <!-- Split Content -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+              More Than a Nursery, <span class="text-light-primary">A World of Discovery!</span>
+            </h2>
+
+            <p class="font-body text-body-lg text-ink-muted text-pretty">
+              At MINI MINDS, every corner is thoughtfully crafted to spark wonder. Children learn through joyful play, express themselves freely through art and stories, and grow at their own gentle pace in a safe, loving space.
+            </p>
+
+            <p class="font-body text-body-md text-ink-muted text-pretty">
+              Our warm educators nurture each child's natural curiosity—turning everyday moments into meaningful little adventures.
+            </p>
+
+            <!-- 4 Small Colorful Icons: Learning, Creativity, Exploration, Growth -->
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+              <div class="flex items-center gap-gutter-sm rounded-lg bg-pastel-pink border-2 border-outline-warm p-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-outline-warm flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-on-pastel-pink" aria-hidden="true">menu_book</span>
+                </span>
+                <span class="font-title text-title-md text-on-pastel-pink">Learning</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm rounded-lg bg-pastel-yellow border-2 border-outline-warm p-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-outline-warm flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-on-pastel-yellow" aria-hidden="true">palette</span>
+                </span>
+                <span class="font-title text-title-md text-on-pastel-yellow">Creativity</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm rounded-lg bg-pastel-blue border-2 border-outline-warm p-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-outline-warm flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-on-pastel-blue" aria-hidden="true">explore</span>
+                </span>
+                <span class="font-title text-title-md text-on-pastel-blue">Exploration</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm rounded-lg bg-pastel-mint border-2 border-outline-warm p-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-outline-warm flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-on-pastel-mint" aria-hidden="true">potted_plant</span>
+                </span>
+                <span class="font-title text-title-md text-on-pastel-mint">Growth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 – OUR LEARNING PROGRAMS -->
+      <section id="programs" class="bg-light-surface py-gutter-2xl lg:py-section">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+              Learning Through <span class="text-light-secondary">Every Little Adventure!</span>
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty">
+              Five playful, age-friendly learning pillars designed to inspire curious minds and happy hearts.
+            </p>
+          </div>
+
+          <!-- 5 Colorful Rounded Program Cards (Balanced 6-column grid: 3 on top, 2 centered below) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-gutter-lg items-stretch">
+            <!-- Program 1: Early Learning -->
+            <article class="lg:col-span-2 h-full rounded-xl bg-pastel-pink border-2 border-outline-warm p-gutter-xl storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-md">
+              <div class="w-16 h-16 rounded-lg bg-light-surface-container-lowest border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                  <rect x="8" y="10" width="32" height="28" rx="6" fill="#FFDAD9" stroke="#522123" stroke-width="2.5"></rect>
+                  <path d="M24 10V38" stroke="#522123" stroke-width="2.5"></path>
+                  <circle cx="16" cy="20" r="3" fill="#FCE189" stroke="#522123" stroke-width="2"></circle>
+                  <path d="M29 19H35M29 25H35" stroke="#522123" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-on-pastel-pink">Early Learning</h3>
+              </header>
+              <p class="font-body text-body-md text-on-pastel-pink text-pretty">
+                Gentle discovery of colors, shapes, numbers, and curious first questions through hands-on puzzles and play.
+              </p>
+            </article>
+
+            <!-- Program 2: Creative Arts -->
+            <article class="lg:col-span-2 h-full rounded-xl bg-pastel-yellow border-2 border-outline-warm p-gutter-xl storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-md">
+              <div class="w-16 h-16 rounded-lg bg-light-surface-container-lowest border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 8C14.6 8 7 15.2 7 24C7 32.8 14.6 40 24 40C27.5 40 30 37.8 30 35C30 33.4 29 32.1 29 30.8C29 29.2 30.3 28 32 28H35.5C38.8 28 41 25.6 41 22.5C41 14.4 33.4 8 24 8Z" fill="#FFF0C7" stroke="#3B2F00" stroke-width="2.5"></path>
+                  <circle cx="16" cy="21" r="2.5" fill="#F5A9A9" stroke="#3B2F00" stroke-width="1.5"></circle>
+                  <circle cx="22" cy="15" r="2.5" fill="#A7C9DC" stroke="#3B2F00" stroke-width="1.5"></circle>
+                  <circle cx="30" cy="17" r="2.5" fill="#B5CCA3" stroke="#3B2F00" stroke-width="1.5"></circle>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-on-pastel-yellow">Creative Arts</h3>
+              </header>
+              <p class="font-body text-body-md text-on-pastel-yellow text-pretty">
+                Finger painting, clay sculpting, collage making, and imaginative crafts that let every child's inner artist shine.
+              </p>
+            </article>
+
+            <!-- Program 3: Language Development -->
+            <article class="lg:col-span-2 h-full rounded-xl bg-pastel-blue border-2 border-outline-warm p-gutter-xl storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-md">
+              <div class="w-16 h-16 rounded-lg bg-light-surface-container-lowest border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                  <path d="M10 14C10 10.7 12.7 8 16 8H34C37.3 8 40 10.7 40 14V26C40 29.3 37.3 32 34 32H21L13 39V32H16C12.7 32 10 29.3 10 26V14Z" fill="#C5E8FB" stroke="#103443" stroke-width="2.5" stroke-linejoin="round"></path>
+                  <circle cx="19" cy="20" r="2" fill="#103443"></circle>
+                  <circle cx="25" cy="20" r="2" fill="#103443"></circle>
+                  <circle cx="31" cy="20" r="2" fill="#103443"></circle>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-on-pastel-blue">Language Development</h3>
+              </header>
+              <p class="font-body text-body-md text-on-pastel-blue text-pretty">
+                Storytime circles, playful rhymes, puppet shows, and cheerful conversations that build confident little voices.
+              </p>
+            </article>
+
+            <!-- Program 4: Interactive Play -->
+            <article class="lg:col-span-3 h-full rounded-xl bg-pastel-peach border-2 border-outline-warm p-gutter-xl storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-md">
+              <div class="w-16 h-16 rounded-lg bg-light-surface-container-lowest border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                  <rect x="10" y="24" width="13" height="13" rx="3" fill="#FFE2D1" stroke="#5A2E1B" stroke-width="2.5"></rect>
+                  <rect x="25" y="24" width="13" height="13" rx="3" fill="#FCE189" stroke="#5A2E1B" stroke-width="2.5"></rect>
+                  <rect x="17" y="10" width="14" height="14" rx="3" fill="#C5E8FB" stroke="#5A2E1B" stroke-width="2.5"></rect>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-on-pastel-peach">Interactive Play</h3>
+              </header>
+              <p class="font-body text-body-md text-on-pastel-peach text-pretty">
+                Sensory tables, building corners, music, and joyful movement activities that spark coordination and wonder.
+              </p>
+            </article>
+
+            <!-- Program 5: Social Skills -->
+            <article class="md:col-span-2 lg:col-span-3 h-full rounded-xl bg-pastel-mint border-2 border-outline-warm p-gutter-xl storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-md">
+              <div class="w-16 h-16 rounded-lg bg-light-surface-container-lowest border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 39C24 39 9 29.5 9 18.5C9 13.8 12.8 10 17.5 10C20.4 10 22.9 11.4 24 13.6C25.1 11.4 27.6 10 30.5 10C35.2 10 39 13.8 39 18.5C39 29.5 24 39 24 39Z" fill="#DCF0D1" stroke="#1E3A18" stroke-width="2.5" stroke-linejoin="round"></path>
+                  <circle cx="19" cy="19" r="1.8" fill="#1E3A18"></circle>
+                  <circle cx="29" cy="19" r="1.8" fill="#1E3A18"></circle>
+                  <path d="M20 24C21.2 25.5 26.8 25.5 28 24" stroke="#1E3A18" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-on-pastel-mint">Social Skills</h3>
+              </header>
+              <p class="font-body text-body-md text-on-pastel-mint text-pretty">
+                Sharing, kindness, teamwork, and making first friendships in a supportive, welcoming group environment.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 – WHY MINI MINDS? -->
+      <section id="why-us" class="bg-light-surface-container-low py-gutter-2xl lg:py-section border-y-2 border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+              Little Reasons to <span class="text-light-primary">Love Us!</span>
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty">
+              Everything we do is centered on making children feel safe, inspired, and excited to learn each day.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Feature 1 -->
+            <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+              <div class="w-20 h-20 rounded-full bg-pastel-pink border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="14" fill="#FCE189" stroke="#522123" stroke-width="2.5"></circle>
+                  <path d="M19 22C19 20.9 19.9 20 21 20M27 20C28.1 20 29 20.9 29 22" stroke="#522123" stroke-width="2.5" stroke-linecap="round"></path>
+                  <path d="M18 27C20 30 28 30 30 27" stroke="#522123" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3 class="font-title text-title-lg text-ink-dark">Learning Through Play</h3>
+              <p class="font-body text-body-md text-ink-muted text-pretty">
+                Playful, hands-on activities that turn curiosity into joyful everyday discoveries.
+              </p>
+            </article>
+
+            <!-- Feature 2 -->
+            <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+              <div class="w-20 h-20 rounded-full bg-pastel-yellow border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 8C17.9 8 13 12.9 13 19C13 23.1 15.2 26.6 18.5 28.5V33C18.5 34.7 19.8 36 21.5 36H26.5C28.2 36 29.5 34.7 29.5 33V28.5C32.8 26.6 35 23.1 35 19C35 12.9 30.1 8 24 8Z" fill="#FCE189" stroke="#3B2F00" stroke-width="2.5"></path>
+                  <path d="M20 40H28" stroke="#3B2F00" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3 class="font-title text-title-lg text-ink-dark">Creativity &amp; Imagination</h3>
+              <p class="font-body text-body-md text-ink-muted text-pretty">
+                Open-ended art, storytelling, and pretend play that celebrate big imaginations.
+              </p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+              <div class="w-20 h-20 rounded-full bg-pastel-mint border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 38V20" stroke="#1E3A18" stroke-width="2.5" stroke-linecap="round"></path>
+                  <path d="M24 22C24 15 16 12 12 14C12 20 17 24 24 22Z" fill="#B5CCA3" stroke="#1E3A18" stroke-width="2.5" stroke-linejoin="round"></path>
+                  <path d="M24 26C24 19 32 16 36 18C36 24 31 28 24 26Z" fill="#DCF0D1" stroke="#1E3A18" stroke-width="2.5" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <h3 class="font-title text-title-lg text-ink-dark">Personal Growth</h3>
+              <p class="font-body text-body-md text-ink-muted text-pretty">
+                Nurturing confidence, kindness, and independence tailored to each child's own rhythm.
+              </p>
+            </article>
+
+            <!-- Feature 4 -->
+            <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+              <div class="w-20 h-20 rounded-full bg-pastel-blue border-2 border-outline-warm flex items-center justify-center">
+                <svg aria-hidden="true" class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 8L28.5 18.5L40 20L31.5 28L33.5 39.5L24 34L14.5 39.5L16.5 28L8 20L19.5 18.5L24 8Z" fill="#C5E8FB" stroke="#103443" stroke-width="2.5" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <h3 class="font-title text-title-lg text-ink-dark">Fun Learning Experiences</h3>
+              <p class="font-body text-body-md text-ink-muted text-pretty">
+                Cheerful music, sensory corners, and themed wonder days children look forward to.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 – A DAY AT MINI MINDS -->
+      <section id="day" class="bg-light-surface py-gutter-2xl lg:py-section">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+              A Day at <span class="text-light-tertiary">MINI MINDS</span>
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty">
+              A comforting, joyful rhythm that balances active exploration, creative play, and cozy rest.
+            </p>
+          </div>
+
+          <!-- Connected Horizontal Timeline Cards -->
+          <div class="relative">
+            <!-- Connector Line on Desktop -->
+            <div aria-hidden="true" class="hidden lg:block absolute top-14 left-10 right-10 h-1 bg-light-outline-variant rounded-full"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-lg items-stretch relative z-10">
+              <!-- Step 1 -->
+              <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-lg storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-14 h-14 rounded-full bg-pastel-yellow border-2 border-outline-warm flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-pastel-yellow" aria-hidden="true">wb_sunny</span>
+                </div>
+                <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-pastel-yellow text-on-pastel-yellow border border-outline-warm">
+                  <span class="font-label text-label-sm tabular-nums">08:30 AM</span>
+                </span>
+                <h3 class="font-title text-title-md text-ink-dark">Warm Welcome</h3>
+                <p class="font-body text-body-sm text-ink-muted">Friendly morning hellos and gentle free play with blocks.</p>
+              </article>
+
+              <!-- Step 2 -->
+              <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-lg storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-14 h-14 rounded-full bg-pastel-pink border-2 border-outline-warm flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-pastel-pink" aria-hidden="true">auto_stories</span>
+                </div>
+                <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-pastel-pink text-on-pastel-pink border border-outline-warm">
+                  <span class="font-label text-label-sm tabular-nums">09:30 AM</span>
+                </span>
+                <h3 class="font-title text-title-md text-ink-dark">Circle &amp; Stories</h3>
+                <p class="font-body text-body-sm text-ink-muted">Songs, picture books, and curious morning chats together.</p>
+              </article>
+
+              <!-- Step 3 -->
+              <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-lg storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-14 h-14 rounded-full bg-pastel-blue border-2 border-outline-warm flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-pastel-blue" aria-hidden="true">brush</span>
+                </div>
+                <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-pastel-blue text-on-pastel-blue border border-outline-warm">
+                  <span class="font-label text-label-sm tabular-nums">10:45 AM</span>
+                </span>
+                <h3 class="font-title text-title-md text-ink-dark">Creative Arts</h3>
+                <p class="font-body text-body-sm text-ink-muted">Hands-on painting, crafts, and sensory discovery tables.</p>
+              </article>
+
+              <!-- Step 4 -->
+              <article class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-lg storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-14 h-14 rounded-full bg-pastel-peach border-2 border-outline-warm flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-pastel-peach" aria-hidden="true">bedtime</span>
+                </div>
+                <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-pastel-peach text-on-pastel-peach border border-outline-warm">
+                  <span class="font-label text-label-sm tabular-nums">12:15 PM</span>
+                </span>
+                <h3 class="font-title text-title-md text-ink-dark">Lunch &amp; Cozy Rest</h3>
+                <p class="font-body text-body-sm text-ink-muted">Nourishing mealtime followed by peaceful nap or quiet books.</p>
+              </article>
+
+              <!-- Step 5 -->
+              <article class="sm:col-span-2 lg:col-span-1 h-full rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-lg storybook-shadow flex flex-col items-center text-center gap-gutter-md">
+                <div class="w-14 h-14 rounded-full bg-pastel-mint border-2 border-outline-warm flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-pastel-mint" aria-hidden="true">music_note</span>
+                </div>
+                <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-pastel-mint text-on-pastel-mint border border-outline-warm">
+                  <span class="font-label text-label-sm tabular-nums">02:30 PM</span>
+                </span>
+                <h3 class="font-title text-title-md text-ink-dark">Music &amp; Smiles</h3>
+                <p class="font-body text-body-sm text-ink-muted">Playful rhythm games and happy afternoon pickups.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 – OUR HAPPY WORLD / GALLERY -->
+      <section id="gallery" class="bg-light-surface-container-low py-gutter-2xl lg:py-section border-y-2 border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+              Our Happy <span class="text-light-secondary">Little World</span>
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty">
+              Peek inside our bright, welcoming spaces where children read, paint, build, and make music together.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Gallery Item 1 -->
+            <figure class="rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-sm storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-sm">
+              <img src="./assets/images/gallery-reading.jpg" alt="Children sitting on pastel cushions reading a colorful storybook together" class="w-full aspect-[4/3] object-cover rounded-lg">
+              <figcaption class="px-gutter-sm pb-gutter-xs font-title text-title-md text-ink-dark text-center">Cozy Story Nook</figcaption>
+            </figure>
+
+            <!-- Gallery Item 2 -->
+            <figure class="rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-sm storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-sm">
+              <img src="./assets/images/gallery-painting.jpg" alt="Happy toddlers wearing pastel aprons painting rainbows at an art table" class="w-full aspect-[4/3] object-cover rounded-lg">
+              <figcaption class="px-gutter-sm pb-gutter-xs font-title text-title-md text-ink-dark text-center">Rainbow Art Table</figcaption>
+            </figure>
+
+            <!-- Gallery Item 3 -->
+            <figure class="rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-sm storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-sm">
+              <img src="./assets/images/gallery-blocks.jpg" alt="Smiling children stacking pastel wooden blocks into a playful castle" class="w-full aspect-[4/3] object-cover rounded-lg">
+              <figcaption class="px-gutter-sm pb-gutter-xs font-title text-title-md text-ink-dark text-center">Block Builders</figcaption>
+            </figure>
+
+            <!-- Gallery Item 4 -->
+            <figure class="rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-sm storybook-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-1 flex flex-col gap-gutter-sm">
+              <img src="./assets/images/gallery-music.svg" alt="Young children playing a pastel xylophone and tambourine in a bright music corner" class="w-full aspect-[4/3] object-cover rounded-lg">
+              <figcaption class="px-gutter-sm pb-gutter-xs font-title text-title-md text-ink-dark text-center">Joyful Music Corner</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7 – PARENTS' TESTIMONIALS -->
+      <section id="testimonials" class="bg-light-surface py-gutter-2xl lg:py-section">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+              Little Smiles, <span class="text-light-primary">Big Love!</span>
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty">
+              Kind words from our MINI MINDS families.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Testimonial 1 -->
+            <article class="h-full rounded-xl bg-pastel-pink border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-pastel-pink text-pretty">
+                  "Our little one lights up every morning walking through the nursery doors and can't wait for storytime with the teachers."
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-warm">
+                <p class="font-title text-title-md text-on-pastel-pink">Sarah &amp; Adam M.</p>
+                <p class="font-body text-body-sm text-on-pastel-pink">Early Learning Family</p>
+              </footer>
+            </article>
+
+            <!-- Testimonial 2 -->
+            <article class="h-full rounded-xl bg-pastel-blue border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-pastel-blue text-pretty">
+                  "The educators are so warm and patient! Every week our daughter comes home proud of a new rainbow painting and new friends."
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-warm">
+                <p class="font-title text-title-md text-on-pastel-blue">Lina K.</p>
+                <p class="font-body text-body-sm text-on-pastel-blue">Creative Arts Family</p>
+              </footer>
+            </article>
+
+            <!-- Testimonial 3 -->
+            <article class="h-full rounded-xl bg-pastel-yellow border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined material-filled text-light-tertiary" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-pastel-yellow text-pretty">
+                  "The gentle daily routine and bright, safe spaces give us total peace of mind as parents. It truly feels like a second home."
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-warm">
+                <p class="font-title text-title-md text-on-pastel-yellow">Omar &amp; Nadia H.</p>
+                <p class="font-body text-body-sm text-on-pastel-yellow">Interactive Play Family</p>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8 – FINAL CTA -->
+      <section id="book-visit" class="relative overflow-hidden bg-pastel-peach py-gutter-2xl lg:py-section border-t-2 border-light-outline-variant">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-16 -right-16 w-72 h-72 rounded-full bg-pastel-yellow opacity-60"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-16 -left-16 w-72 h-72 rounded-full bg-pastel-pink opacity-50"></div>
+
+        <div class="relative max-w-5xl mx-auto px-gutter-lg">
+          <div class="rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl lg:p-gutter-2xl storybook-shadow grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl">
+            <div class="md:col-span-5 flex justify-center">
+              <img src="./assets/images/mascot-waving.jpg" alt="MINI MINDS pink brain mascot waving both hands cheerfully to welcome parents" class="w-56 h-56 sm:w-64 sm:h-64 rounded-xl object-cover border-2 border-outline-warm">
+            </div>
+
+            <div class="md:col-span-7 flex flex-col items-start gap-gutter-md">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+                Ready to Start a <span class="text-light-primary">Wonderful Journey?</span>
+              </h2>
+              <p class="font-body text-body-lg text-ink-muted text-pretty">
+                Let's make every little moment count!
+              </p>
+              <div class="pt-gutter-xs">
+                <button type="button" onclick="openVisitModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label border-2 border-light-primary shadow-md transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:shadow-lg active:translate-y-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink">
+                  <span class="material-symbols-outlined" aria-hidden="true">waving_hand</span>
+                  <span class="text-label-lg">Book Your Visit</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8.5 – REGISTRATION FORM, LOCATION & QR CODE -->
+      <section id="register-contact" class="bg-light-surface-container-low py-gutter-2xl lg:py-section border-t-2 border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-dark text-balance">
+              Enroll &amp; <span class="text-light-primary">Connect With Us!</span>
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty">
+              Register your little learner, find our sunny campus, or scan the QR code to chat with us right away.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <!-- Left: Child Registration Form -->
+            <div class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-full bg-pastel-pink border-2 border-outline-warm flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-on-pastel-pink" aria-hidden="true">edit_note</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-lg text-ink-dark">Child Registration Form</h3>
+                  <p class="font-body text-body-sm text-ink-muted">Fill out your details and our team will reserve a spot for you.</p>
+                </div>
+              </div>
+
+              <form onsubmit="submitInlineReg(event)" class="flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink-dark">Parent's Full Name</span>
+                    <input name="parentName" type="text" required placeholder="Your full name" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink-dark">Phone / WhatsApp</span>
+                    <input name="phone" type="tel" required placeholder="+0201279349229" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink-dark">Child's Name</span>
+                    <input name="childName" type="text" required placeholder="Little learner's name" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink-dark">Child's Age</span>
+                    <select name="childAge" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+                      <option>1 – 2 Years</option>
+                      <option>2 – 3 Years</option>
+                      <option>3 – 4 Years</option>
+                      <option>4+ Years</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink-dark">Program Interest</span>
+                    <select name="program" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+                      <option>Early Learning</option>
+                      <option>Creative Arts</option>
+                      <option>Language Development</option>
+                      <option>Interactive Play</option>
+                      <option>Social Skills</option>
+                    </select>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-ink-dark">Preferred Schedule</span>
+                    <select name="schedule" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+                      <option>Morning (8:30 AM – 1:00 PM)</option>
+                      <option>Full Day (8:30 AM – 3:30 PM)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-ink-dark">Notes or Questions</span>
+                  <textarea name="notes" rows="2" placeholder="Any allergies, interests, or questions for our teachers..." class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0"></textarea>
+                </label>
+
+                <button type="submit" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label border-2 border-light-primary shadow-md transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:shadow-lg active:translate-y-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink">
+                  <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                  <span class="text-label-lg">Submit Registration</span>
+                </button>
+              </form>
+
+              <p id="inline-reg-confirmation" hidden role="status" class="rounded-lg bg-pastel-mint text-on-pastel-mint border border-outline-warm p-gutter-md font-body text-body-sm text-center">
+                Registration received! Our admissions team will contact you shortly.
+              </p>
+            </div>
+
+            <!-- Right: Location Card + QR Code Contact Card -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+              <!-- Location Card -->
+              <article class="rounded-xl bg-pastel-blue border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest border-2 border-outline-warm flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-on-pastel-blue" aria-hidden="true">location_on</span>
+                  </div>
+                  <div>
+                    <h3 class="font-title text-title-lg text-on-pastel-blue">Our Location</h3>
+                    <p class="font-body text-body-sm text-on-pastel-blue">Mon – Fri · 08:00 AM – 04:00 PM</p>
+                  </div>
+                </div>
+
+                <!-- Cute Illustrated Pastel Map -->
+                <div class="rounded-lg bg-light-surface-container-lowest border-2 border-outline-warm overflow-hidden p-gutter-xs">
+                  <svg aria-label="Illustrated map to MINI MINDS Nursery at Kafr Abdu, Alexandria next to Villa 9" class="w-full h-36 rounded-md" viewBox="0 0 360 150" fill="none">
+                    <rect width="360" height="150" fill="#FDF9F2"></rect>
+                    <path d="M0 95C80 95 110 55 190 55C270 55 300 95 360 95" stroke="#FCE189" stroke-width="18" stroke-linecap="round"></path>
+                    <path d="M135 0V150" stroke="#FFE2D1" stroke-width="14"></path>
+                    <circle cx="55" cy="40" r="18" fill="#DCF0D1" stroke="#524343" stroke-width="2"></circle>
+                    <circle cx="305" cy="36" r="16" fill="#DCF0D1" stroke="#524343" stroke-width="2"></circle>
+                    <circle cx="285" cy="122" r="14" fill="#DCF0D1" stroke="#524343" stroke-width="2"></circle>
+                    <path d="M180 22C166.7 22 156 32.7 156 46C156 64 180 86 180 86C180 86 204 64 204 46C204 32.7 193.3 22 180 22Z" fill="#F5A9A9" stroke="#522123" stroke-width="2.5"></path>
+                    <circle cx="180" cy="46" r="9" fill="#FFFFFF" stroke="#522123" stroke-width="2"></circle>
+                    <text x="180" y="114" text-anchor="middle" fill="#3A4556" font-family="Fredoka, sans-serif" font-size="13" font-weight="600">MINI MINDS · Kafr Abdu</text>
+                  </svg>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <p class="font-body text-body-md text-on-pastel-blue">
+                    Kafr Abdu, Alexandria (Next to Villa 9)
+                  </p>
+                  <a href="https://maps.google.com/?q=Kafr+Abdu,+Alexandria" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-on-pastel-blue border-2 border-outline-warm font-label text-label-md hover:-translate-y-0.5 transition-transform duration-state-change">
+                    <span class="material-symbols-outlined" aria-hidden="true">directions</span>
+                    <span>Directions</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- QR Code Quick Contact Card -->
+              <article class="flex-1 rounded-xl bg-pastel-yellow border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col sm:flex-row items-center gap-gutter-lg">
+                <button type="button" onclick="openQrHubModal()" aria-label="Open quick connect options: WhatsApp, Facebook, and Website" class="group rounded-lg bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-sm shrink-0 flex flex-col items-center gap-gutter-xs transition-transform duration-state-change hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-light-primary cursor-pointer">
+                  <div id="qr-code-container" class="w-32 h-32 flex items-center justify-center">
+                    <svg aria-hidden="true" class="w-32 h-32" viewBox="0 0 120 120" fill="none">
+                      <rect width="120" height="120" rx="8" fill="#FFFFFF"></rect>
+                      <rect x="10" y="10" width="28" height="28" rx="5" stroke="#3A4556" stroke-width="5"></rect>
+                      <rect x="19" y="19" width="10" height="10" rx="2" fill="#894D4E"></rect>
+                      <rect x="82" y="10" width="28" height="28" rx="5" stroke="#3A4556" stroke-width="5"></rect>
+                      <rect x="91" y="19" width="10" height="10" rx="2" fill="#426373"></rect>
+                      <rect x="10" y="82" width="28" height="28" rx="5" stroke="#3A4556" stroke-width="5"></rect>
+                      <rect x="19" y="91" width="10" height="10" rx="2" fill="#705D11"></rect>
+                      <rect x="48" y="12" width="8" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="62" y="12" width="10" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="48" y="26" width="12" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="66" y="26" width="8" height="12" rx="2" fill="#3A4556"></rect>
+                      <rect x="12" y="48" width="8" height="12" rx="2" fill="#3A4556"></rect>
+                      <rect x="26" y="48" width="10" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="26" y="64" width="12" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="82" y="48" width="12" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="100" y="48" width="10" height="12" rx="2" fill="#3A4556"></rect>
+                      <rect x="82" y="64" width="8" height="10" rx="2" fill="#3A4556"></rect>
+                      <rect x="96" y="68" width="14" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="48" y="82" width="10" height="10" rx="2" fill="#3A4556"></rect>
+                      <rect x="64" y="84" width="12" height="8" rx="2" fill="#3A4556"></rect>
+                      <rect x="48" y="98" width="8" height="12" rx="2" fill="#3A4556"></rect>
+                      <rect x="62" y="100" width="14" height="10" rx="2" fill="#3A4556"></rect>
+                      <rect x="84" y="86" width="10" height="12" rx="2" fill="#3A4556"></rect>
+                      <rect x="100" y="96" width="10" height="14" rx="2" fill="#3A4556"></rect>
+                      <circle cx="60" cy="60" r="14" fill="#FFDAD9" stroke="#894D4E" stroke-width="2.5"></circle>
+                      <circle cx="55.5" cy="58.5" r="2" fill="#3A4556"></circle>
+                      <circle cx="64.5" cy="58.5" r="2" fill="#3A4556"></circle>
+                      <path d="M56 64C57.5 66 62.5 66 64 64" stroke="#3A4556" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                  </div>
+                  <span class="font-label text-label-sm text-light-primary group-hover:underline">Tap to Open Links</span>
+                </button>
+
+                <div class="flex flex-col gap-gutter-xs text-center sm:text-left">
+                  <h3 class="font-title text-title-lg text-on-pastel-yellow">Scan or Tap to Connect!</h3>
+                  <p class="font-body text-body-sm text-on-pastel-yellow text-pretty">
+                    Switch QR mode or tap the QR code for WhatsApp, Facebook &amp; Website links.
+                  </p>
+                  <div class="flex flex-wrap justify-center sm:justify-start gap-gutter-xs pt-gutter-xs" role="group" aria-label="QR code destination">
+                    <button type="button" data-qr-mode="hub" onclick="setQrMode('hub')" class="qr-mode-btn px-gutter-sm py-gutter-xs rounded-full border border-outline-warm font-label text-label-sm bg-light-primary text-light-on-primary">All Links</button>
+                    <button type="button" data-qr-mode="whatsapp" onclick="setQrMode('whatsapp')" class="qr-mode-btn px-gutter-sm py-gutter-xs rounded-full border border-outline-warm font-label text-label-sm bg-light-surface-container-lowest text-ink-dark">WhatsApp</button>
+                    <button type="button" data-qr-mode="facebook" onclick="setQrMode('facebook')" class="qr-mode-btn px-gutter-sm py-gutter-xs rounded-full border border-outline-warm font-label text-label-sm bg-light-surface-container-lowest text-ink-dark">Facebook</button>
+                    <button type="button" data-qr-mode="website" onclick="setQrMode('website')" class="qr-mode-btn px-gutter-sm py-gutter-xs rounded-full border border-outline-warm font-label text-label-sm bg-light-surface-container-lowest text-ink-dark">Website</button>
+                  </div>
+                  <p class="font-label text-label-md text-on-pastel-yellow pt-gutter-xs">
+                    <a href="tel:+201279349229" class="hover:underline">+0201279349229</a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTION 9 – FOOTER -->
+    <footer class="bg-light-surface-container border-t-2 border-light-outline-variant py-gutter-2xl">
+      <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <!-- Brand Column -->
+        <div class="flex flex-col gap-gutter-md">
+          <img src="./assets/images/logo.png" alt="MINI MINDS Nursery &amp; Learning" class="h-16 w-fit rounded-md border border-outline-warm object-contain bg-light-surface-container-lowest p-gutter-xs">
+          <p class="font-body text-body-sm text-ink-muted text-pretty">
+            A warm, imaginative nursery where little minds grow with curiosity, creativity, and joy.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-ink-dark">Explore</h3>
+          <nav aria-label="Footer Navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#about" class="font-body text-body-sm text-ink-muted hover:text-light-primary">About MINI MINDS</a>
+            <a href="#programs" class="font-body text-body-sm text-ink-muted hover:text-light-primary">Learning Programs</a>
+            <a href="#why-us" class="font-body text-body-sm text-ink-muted hover:text-light-primary">Why MINI MINDS?</a>
+            <a href="#day" class="font-body text-body-sm text-ink-muted hover:text-light-primary">A Day Here</a>
+            <a href="#gallery" class="font-body text-body-sm text-ink-muted hover:text-light-primary">Our Happy World</a>
+          </nav>
+        </div>
+
+        <!-- Contact & Location -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-ink-dark">Visit &amp; Contact</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-ink-muted">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+              <span>Kafr Abdu, Alexandria (Next to Villa 9)</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-secondary shrink-0" aria-hidden="true">call</span>
+              <a href="tel:+201279349229" class="hover:text-light-primary">+0201279349229</a>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-tertiary shrink-0" aria-hidden="true">mail</span>
+              <a href="mailto:miniminds@childEd.com" class="hover:text-light-primary">miniminds@childEd.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-ink-dark">Follow Our Adventures</h3>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a href="https://wa.me/201279349229" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-full bg-pastel-mint border-2 border-outline-warm flex items-center justify-center text-on-pastel-mint transition-transform duration-state-change hover:-translate-y-1">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61597273395889" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-11 h-11 rounded-full bg-pastel-blue border-2 border-outline-warm flex items-center justify-center text-on-pastel-blue transition-transform duration-state-change hover:-translate-y-1">
+              <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#hero" aria-label="Website" class="w-11 h-11 rounded-full bg-pastel-pink border-2 border-outline-warm flex items-center justify-center text-on-pastel-pink transition-transform duration-state-change hover:-translate-y-1">
+              <span class="material-symbols-outlined" aria-hidden="true">language</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-gutter-lg mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant text-center">
+        <p class="font-body text-body-sm text-ink-muted">
+          © 2026 MINI MINDS – Nursery &amp; Learning. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Interactive Book a Visit Modal -->
+    <div id="visit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="visit-modal-title" class="fixed inset-0 z-50 bg-ink-dark/40 flex items-center justify-center p-gutter-md">
+      <div id="visit-modal-dialog" class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h3 id="visit-modal-title" class="font-headline text-headline-md text-ink-dark">Book a Nursery Visit</h3>
+          <button type="button" aria-label="Close modal" onclick="closeVisitModal()" class="w-10 h-10 rounded-full bg-pastel-pink text-on-pastel-pink border border-outline-warm flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-ink-muted">
+          Come meet our warm educators and explore our playful classrooms!
+        </p>
+        <form onsubmit="submitVisitForm(event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-ink-dark">Parent's Name</span>
+            <input type="text" required placeholder="Your name" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-ink-dark">Email Address</span>
+            <input type="email" required placeholder="you@example.com" class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-ink-dark">Child's Age</span>
+            <select class="rounded-md border-2 border-outline-warm bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-ink-dark focus:border-light-primary focus:ring-0">
+              <option>1 – 2 Years</option>
+              <option>2 – 3 Years</option>
+              <option>3 – 4 Years</option>
+              <option>4+ Years</option>
+            </select>
+          </label>
+          <button type="submit" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label border-2 border-light-primary shadow-md hover:-translate-y-0.5 transition-transform duration-state-change">
+            <span class="text-label-lg">Confirm Visit Request</span>
+          </button>
+        </form>
+        <p id="visit-confirmation" hidden role="status" class="rounded-lg bg-pastel-mint text-on-pastel-mint border border-outline-warm p-gutter-md font-body text-body-sm text-center">
+          Thank you! Our team will reach out soon to welcome you and your little one.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive QR Quick Connect Options Modal -->
+    <div id="qr-hub-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qr-hub-modal-title" class="fixed inset-0 z-50 bg-ink-dark/40 flex items-center justify-center p-gutter-md">
+      <div id="qr-hub-modal-dialog" class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border-2 border-outline-warm p-gutter-xl storybook-shadow flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h3 id="qr-hub-modal-title" class="font-headline text-headline-md text-ink-dark">Connect With MINI MINDS</h3>
+          <button type="button" aria-label="Close connect options" onclick="closeQrHubModal()" class="w-10 h-10 rounded-full bg-pastel-pink text-on-pastel-pink border border-outline-warm flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-ink-muted">
+          Choose how you'd like to reach us at Kafr Abdu, Alexandria:
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Option 1: WhatsApp -->
+          <a href="https://wa.me/201279349229" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-gutter-md rounded-lg bg-pastel-mint border-2 border-outline-warm p-gutter-md transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-outline-warm flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-on-pastel-mint" aria-hidden="true">chat</span>
+              </span>
+              <div>
+                <p class="font-title text-title-md text-on-pastel-mint">WhatsApp Chat</p>
+                <p class="font-body text-body-sm text-on-pastel-mint">+0201279349229</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-pastel-mint" aria-hidden="true">open_in_new</span>
+          </a>
+
+          <!-- Option 2: Facebook Page -->
+          <a href="https://www.facebook.com/profile.php?id=61597273395889" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-gutter-md rounded-lg bg-pastel-blue border-2 border-outline-warm p-gutter-md transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-outline-warm flex items-center justify-center shrink-0">
+                <svg aria-hidden="true" class="w-5 h-5 text-on-pastel-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+              </span>
+              <div>
+                <p class="font-title text-title-md text-on-pastel-blue">Facebook Page</p>
+                <p class="font-body text-body-sm text-on-pastel-blue">MINI MINDS Official Profile</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-pastel-blue" aria-hidden="true">open_in_new</span>
+          </a>
+
+          <!-- Option 3: Website Link -->
+          <a id="qr-website-link" href="#hero" onclick="closeQrHubModal()" class="flex items-center justify-between gap-gutter-md rounded-lg bg-pastel-pink border-2 border-outline-warm p-gutter-md transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-outline-warm flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-on-pastel-pink" aria-hidden="true">language</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-pastel-pink">Website Link</p>
+                <p id="qr-website-url-text" class="font-body text-body-sm text-on-pastel-pink truncate">MINI MINDS Official Website</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-pastel-pink shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
